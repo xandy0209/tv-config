@@ -51,7 +51,7 @@ let isTokenVisible = false;
 // GitHub配置
 const GITHUB_CONFIG = {
     owner: 'xandy0209',
-    repo: 'lunatv-config',
+    repo: 'tv-config',
     path: 'LunaTV-config.json',
     branch: 'main'
 };
