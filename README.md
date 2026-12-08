@@ -3,11 +3,11 @@
 > **自有部署说明（xandy0209）**
 > - 本仓库 fork 自 hafrey1/LunaTV-config，已改为自有配置：Worker 源地址指向自己的仓库、Web 编辑器指向本账号。
 > - 已禁用 Fork-sync 自动同步，避免覆盖自有改造。
-> - 自有 API 代理：`https://lunatv-api-proxy.k6wmw4xgbr.workers.dev`
+> - 自有 API 代理：`https://tv-config.k6wmw4xgbr.workers.dev`
 > - 自有订阅链接（推荐 format=3，Base58 + 代理前缀）：
->   - 精简版：`https://lunatv-api-proxy.k6wmw4xgbr.workers.dev/?format=3&source=jin18`
->   - 精简+成人：`https://lunatv-api-proxy.k6wmw4xgbr.workers.dev/?format=3&source=jingjian`
->   - 完整版：`https://lunatv-api-proxy.k6wmw4xgbr.workers.dev/?format=3&source=full`
+>   - 精简版：`https://tv-config.k6wmw4xgbr.workers.dev/?format=3&source=jin18`
+>   - 精简+成人：`https://tv-config.k6wmw4xgbr.workers.dev/?format=3&source=jingjian`
+>   - 完整版：`https://tv-config.k6wmw4xgbr.workers.dev/?format=3&source=full`
 > - 以下为作者原始文档，仅供参数参考；链接请以上面的自有地址为准。
 
 --- 
