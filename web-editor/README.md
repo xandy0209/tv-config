@@ -1,83 +1,75 @@
-# 🌙 Luna TV 配置编辑器
+# Luna TV 配置编辑器
 
-一个专业的JSON配置文件编辑器，专为Luna TV配置管理而设计。
+单页 JSON 配置编辑器，直接读写本仓库的 `LunaTV-config.json`。
 
+| 文件 | 说明 |
+| --- | --- |
+| `index.html` | 页面结构 |
+| `script.js` | 编辑器、GitHub API 读写、文件操作 |
+| `style.css` | 样式（深色 / 浅色 / 高对比度三套主题） |
 
-## ✨ 主要功能
+---
 
-### 🎯 核心功能
-- **JSON编辑**: 基于Monaco Editor的专业代码编辑体验
-- **实时验证**: 实时JSON格式验证，中文错误提示
-- **语法高亮**: 完整的JSON语法高亮和代码折叠
-- **格式化**: 一键格式化和压缩JSON
+## 功能
 
-### 🔄 GitHub集成
-- **同步加载**: 直接从GitHub仓库加载配置文件
-- **安全保存**: 通过GitHub API安全保存到仓库
-- **Token管理**: 安全的Token存储和管理
-- **版本控制**: 自动生成提交信息和版本历史
+**编辑**
+- Monaco Editor 编辑体验：语法高亮、代码折叠、查找替换
+- 实时 JSON 格式校验，错误提示中文
+- 一键格式化 / 压缩
+- 树状视图与格式化预览
 
-### 👁️ 可视化功能
-- **树状视图**: JSON数据的可折叠树状展示
-- **预览模式**: 格式化后的JSON预览
-- **多主题**: 深色、浅色、高对比度主题
-- **全屏模式**: 专注的全屏编辑体验
+**GitHub 集成**
+- 通过 GitHub API 直接加载与保存 `xandy0209/tv-config` 仓库的 `LunaTV-config.json`
+- 保存时自动生成提交信息
+- 目标仓库与文件路径在 `script.js` 的 `GITHUB_CONFIG` 中配置
 
-### 📁 文件操作
-- **文件上传**: 支持本地JSON文件上传
-- **文件下载**: 导出编辑后的配置文件
-- **历史记录**: 本地历史版本管理
-- **自动保存**: 防止数据丢失的自动保存
+**文件操作**
+- 上传本地 JSON、下载编辑后的文件
+- 全屏模式
 
-### ⌨️ 快捷键支持
-- `Ctrl + S`: 保存到GitHub
-- `Ctrl + O`: 从GitHub加载
-- `Ctrl + U`: 上传文件
-- `Ctrl + D`: 下载文件
-- `F11`: 全屏模式
-- `Ctrl + F`: 查找
-- `Ctrl + H`: 查找替换
+---
 
-## 🚀 使用方法
+## 使用
 
-### 1. 获取GitHub Token
-1. 访问 [GitHub Settings → Personal access tokens](https://github.com/settings/tokens)
-2. 点击 "Generate new token (classic)"
-3. 选择 `repo` 权限
-4. 复制生成的Token
+### 1. 获取 GitHub Token
 
-### 2. 开始使用
-1. 在编辑器中输入您的GitHub Token
-2. 点击"📥 加载配置"按钮
-3. 在编辑器中修改配置
-4. 点击"💾 保存配置"或使用 `Ctrl+S`
+1. 打开 [GitHub → Settings → Personal access tokens](https://github.com/settings/tokens)
+2. **Generate new token (classic)**
+3. 勾选 `repo` 权限
+4. 复制生成的 Token
 
-## 🛠️ 技术特性
+### 2. 使用
 
-- **现代化UI**: 基于CSS Grid和Flexbox的响应式设计
-- **PWA支持**: 渐进式Web应用特性
-- **TypeScript风格**: 严格的类型检查和错误处理
-- **模块化架构**: 清晰的代码组织和功能分离
-- **国际化**: 完整的中文界面和错误提示
+1. 本地打开 `index.html`
+2. 在输入框填入 Token
+3. 点「加载配置」→ 编辑 → 点「保存配置」或 `Ctrl+S`
 
-## 🔒 安全特性
+> Token 仅保存在当前页面内存中，刷新页面即清除，不写入浏览器存储。
 
-- **Token加密**: 本地Token采用简单加密存储
-- **自动过期**: Token自动过期机制（7天）
-- **会话隔离**: Token仅在当前会话有效
-- **手动清除**: 随时清除本地存储的Token
+---
 
-## 📱 浏览器兼容性
+## 快捷键
 
-- Chrome 80+
-- Firefox 75+
-- Safari 13+
-- Edge 80+
+| 快捷键 | 功能 |
+| --- | --- |
+| `Ctrl+S` | 保存到 GitHub |
+| `Ctrl+O` | 从 GitHub 加载 |
+| `Ctrl+U` | 上传本地文件 |
+| `Ctrl+D` | 下载当前配置 |
+| `Ctrl+F` | 查找 |
+| `Ctrl+Shift+C` | 复制内容 |
+| `F11` | 全屏 |
 
-## 🤝 贡献
+---
 
-欢迎提交Issue和Pull Request来改进这个项目！
+## 兼容性
 
-## 📄 许可证
+Chrome 80+ / Firefox 75+ / Safari 13+ / Edge 80+
+
+Monaco Editor 由 CDN 加载，首次打开需能访问 `cdn.jsdelivr.net`。
+
+---
+
+## 许可证
 
 MIT License
