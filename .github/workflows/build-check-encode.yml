@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: "0 17 * * *"  # 每天北京时间凌晨1点运行 (UTC 17点)
   push:
+    branches: [ main ]   # 仅 main 分支触发：脚本末尾会 git push HEAD:main，
+                          # 若允许其他分支触发，分支产物会被直接推到 main
     paths:
       - 'LunaTV-config.json'
   workflow_dispatch:

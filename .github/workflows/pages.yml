@@ -5,10 +5,8 @@ on:
     branches: [ main ]
     paths:
       - 'web-editor/**'   # 仅在 web-editor 目录下有变更时触发
-  pull_request:
-    branches: [ main ]
-    paths:
-      - 'web-editor/**'   # 仅在 pull request 涉及 web-editor 目录时触发
+  # 原先还有 pull_request 触发，但 deploy-pages 的 preview 模式仍是 alpha、
+  # 公开不可用，导致 PR 分支代码会直接覆盖生产站点 —— 已移除。
   workflow_dispatch:   # 添加手动触发
     inputs:
       deploy_message:
