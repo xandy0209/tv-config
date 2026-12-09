@@ -11,7 +11,7 @@
 **1. 通用 API 代理** — `?url=` 转发任意 API 请求，绕过 CORS 与访问限制
 
 ```
-https://tv-api-proxy.k6wmw4xgbr.workers.dev/?url=https://ikunzyapi.com/api.php/provide/vod/
+https://tv.xandy.dpdns.org/?url=https://ikunzyapi.com/api.php/provide/vod/
 ```
 
 **2. JSON 订阅转换** — `?format=` 控制输出格式，`?source=` 选择配置源
@@ -27,10 +27,10 @@ https://tv-api-proxy.k6wmw4xgbr.workers.dev/?url=https://ikunzyapi.com/api.php/p
 
 ```
 # 代理前缀 JSON
-https://tv-api-proxy.k6wmw4xgbr.workers.dev/?format=1&source=jin18
+https://tv.xandy.dpdns.org/?format=1&source=jin18
 
 # 代理 Base58 订阅（推荐直接导入 App）
-https://tv-api-proxy.k6wmw4xgbr.workers.dev/?format=3&source=full
+https://tv.xandy.dpdns.org/?format=3&source=full
 ```
 
 **3. 动态示例生成** — 首页 HTML 按当前域名自动生成示例链接，无需手动改
@@ -81,7 +81,7 @@ const JSON_SOURCES = {
 多为目标 API 超时或不可达。核对目标 URL，必要时调大 `_worker.js` 中 `setTimeout(..., 9000)` 的数值。
 
 **Q: 能绑自定义域名吗？**
-可以。Worker 设置 → Triggers → Add Custom Domain。
+已绑定 `tv.xandy.dpdns.org`（Worker `tv-api-proxy`）。Worker 设置 → Triggers → Custom Domains 可查看。`workers.dev` 地址同时保留，代理前缀按请求域名动态生成。
 
 ---
 

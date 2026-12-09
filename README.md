@@ -2,7 +2,7 @@
 
 > 自有部署版。fork 自 [hafrey1/LunaTV-config](https://github.com/hafrey1/LunaTV-config)，已改为指向自有仓库与自有代理。
 > - 订阅清单源：本仓库（`JSON_SOURCES` 指向本仓库 raw 地址）
-> - 代理服务：`https://tv-api-proxy.k6wmw4xgbr.workers.dev`
+> - 代理服务：`https://tv.xandy.dpdns.org`
 > - 已禁用 Fork-sync 自动同步，避免上游覆盖自有改造
 
 ---
@@ -13,18 +13,18 @@ App 内直接填以下任一链接，代理前缀已内置：
 
 | 配置源 | 资源数 | 成人内容 | Base58 订阅（推荐） |
 | --- | ---: | :---: | --- |
-| `jin18` | 28 | ❌ | `https://tv-api-proxy.k6wmw4xgbr.workers.dev/?format=3&source=jin18` |
-| `jingjian` | 47 | ✅ | `https://tv-api-proxy.k6wmw4xgbr.workers.dev/?format=3&source=jingjian` |
-| `full` | 69 | ✅ | `https://tv-api-proxy.k6wmw4xgbr.workers.dev/?format=3&source=full` |
+| `jin18` | 28 | ❌ | `https://tv.xandy.dpdns.org/?format=3&source=jin18` |
+| `jingjian` | 47 | ✅ | `https://tv.xandy.dpdns.org/?format=3&source=jingjian` |
+| `full` | 69 | ✅ | `https://tv.xandy.dpdns.org/?format=3&source=full` |
 
 资源数统计于 2026-12-09，实际以文末 API 状态表为准。
 
 原始 JSON（不带代理前缀，用于排查）：
 
 ```
-https://tv-api-proxy.k6wmw4xgbr.workers.dev/?format=0&source=jin18
-https://tv-api-proxy.k6wmw4xgbr.workers.dev/?format=0&source=jingjian
-https://tv-api-proxy.k6wmw4xgbr.workers.dev/?format=0&source=full
+https://tv.xandy.dpdns.org/?format=0&source=jin18
+https://tv.xandy.dpdns.org/?format=0&source=jingjian
+https://tv.xandy.dpdns.org/?format=0&source=full
 ```
 
 ---
@@ -105,6 +105,12 @@ cd tv-api-proxy
 npm run deploy    # 重新部署到 Cloudflare Workers
 npm run tail      # 查看线上实时请求日志
 ```
+
+### 自定义域名
+
+线上地址已绑定自定义域名 `tv.xandy.dpdns.org`（Worker `tv-api-proxy`，zone `xandy.dpdns.org`）。`workers.dev` 地址同时保留，两者指向同一份 Worker。
+
+代理前缀按请求域名动态生成，因此用哪个域名访问，订阅里的 `api` 字段就是哪个前缀，无需改代码或清缓存。
 
 ### Web 编辑器
 
