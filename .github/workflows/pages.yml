@@ -23,7 +23,7 @@ jobs:
       contents: read
       pages: write
       id-token: write
-    
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -31,15 +31,38 @@ jobs:
     steps:
     - name: Checkout
       uses: actions/checkout@v4
-    
+
     - name: Setup Pages
-      uses: actions/configure-pages@v4
-     
+      uses: actions/configure-pages@v6
+
     - name: Upload artifact
-      uses: actions/upload-pages-artifact@v3
+      uses: actions/upload-pages-artifact@v5
       with:
         path: './web-editor'
-        
+        include-hidden-files: true   # 包含 .nojekyll 等隐藏文件
+
+    # 旧版组合存在 artifact 注册的最终一致性竞态：
+    # 上传成功后 deploy-pages 立即查询会返回 "Found 0 artifacts" 而随机失败。
+    # deploy-pages v5 对 "Found 0 artifacts" 是直接抛错、不重试的，
+    # 所以这里先用 API 轮询等 artifact 元数据可见，再执行部署。
+    - name: Wait for artifact to be visible
+      env:
+        GH_TOKEN: ${{ github.token }}
+        ARTIFACT_NAME: github-pages
+      run: |
+        for i in $(seq 1 12); do
+          count=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" \
+            --jq "[.artifacts[] | select(.name == \"$ARTIFACT_NAME\")] | length")
+          if [ "$count" -ge 1 ]; then
+            echo "artifact '$ARTIFACT_NAME' 已可见（第 $i 次检查）"
+            exit 0
+          fi
+          echo "等待 artifact 元数据同步…（第 $i/12 次）"
+          sleep 5
+        done
+        echo "::error::等待 artifact '$ARTIFACT_NAME' 可见超时"
+        exit 1
+
     - name: Deploy to GitHub Pages
       id: deployment
-      uses: actions/deploy-pages@v4
+      uses: actions/deploy-pages@v5
