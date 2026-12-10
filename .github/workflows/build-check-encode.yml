@@ -1,8 +1,10 @@
 name: JSON Build, API Check & Encoding
 
 on:
-  schedule:
-    - cron: "0 17 * * *"  # 每天北京时间凌晨1点运行 (UTC 17点)
+  # 定时触发改由 Cloudflare Worker「tv-cron-trigger」按点调用 workflow_dispatch。
+  # 原因：GitHub 原生 cron 队列不保证准点，实测漂移 9~14 小时，导致 README 里的
+  # 「最近更新」时间完全不可预期；CF Cron Trigger 误差在分钟级。
+  # 外部触发器：https://github.com/xandy0209/tv-config（Worker 名 tv-cron-trigger，cron 0 17 * * * = 北京 01:00）
   push:
     branches: [ main ]   # 仅 main 分支触发：脚本末尾会 git push HEAD:main，
                           # 若允许其他分支触发，分支产物会被直接推到 main
