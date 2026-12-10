@@ -66,7 +66,7 @@ https://tv.xandy.dpdns.org/?format=0&source=full
 
 | 环节 | 行为 |
 | --- | --- |
-| 检测 | GitHub Actions 每天 UTC 17:00（北京 01:00）自动执行 `check_api.js` |
+| 检测 | Cloudflare Worker `tv-cron-trigger` 每天 UTC 17:00（北京 01:00）触发 Actions 的 `workflow_dispatch`，执行 `check_api.js` |
 | 回写 | `update_readme.js` 把统计与明细表写回下方 API 状态段，同时刷新"最近更新"时间戳 |
 | 提交 | Actions 自动 commit `report.md`、三份 JSON 与三份 Base58、README |
 | 手动触发 | Actions → **JSON Build, API Check & Encoding** → Run workflow，可填搜索关键字（默认 `你好`） |
