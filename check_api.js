@@ -123,7 +123,14 @@ const queueRun = (tasks, limit) => {
     results: todayResults,
   };
 
-  history.push(todayRecord);
+  // 同一天只保留一条记录：重复触发（手动 dispatch / 高频 cron）时覆盖当天已有记录，
+  // 而不是追加。否则「最近7天趋势」会退化成「最近7次检测」，成功/失败次数也会重复计数。
+  const sameDayIdx = history.findIndex((d) => d.date === todayRecord.date);
+  if (sameDayIdx >= 0) {
+    history[sameDayIdx] = todayRecord;
+  } else {
+    history.push(todayRecord);
+  }
   if (history.length > MAX_DAYS) history = history.slice(-MAX_DAYS);
 
   // === 统计和生成报告 ===
